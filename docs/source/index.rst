@@ -141,6 +141,7 @@ Tedee API documentation
    Gate icon <enums/gate-icon>
    Lock state <enums/lock-state>
    Operating System type <enums/operating-system>
+   Pin list details <enums/pin-list-details>
    Software type <enums/software-type>
    Unlock mode <enums/unlock-mode>
    Week days <enums/week-days>

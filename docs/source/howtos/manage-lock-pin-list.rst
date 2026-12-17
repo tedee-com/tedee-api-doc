@@ -15,7 +15,8 @@ If you want to get the current pin list for the lock, you will need deviceId and
 
     curl -X GET "|apiUrl|/api/|apiVersion|/my/lock/123/pin" -H "accept: application/json" -H "Authorization: Bearer <<access token>>"
 
-This endpoint will return all pins for the given lock.
+This endpoint will return all pins for the given lock. By default the list is basic: it contains only ``id`` and ``alias`` of each pin,
+the other pin fields are ``null`` and ``details`` in the response is ``0``.
 
 **Sample response**
 
@@ -26,14 +27,89 @@ HTTP status code: ``200``
     {
         "result": {
             "listVersion": 2,
+            "details": 0,
             "pins": [
                 {
                     "id": 1,
-                    "alias": "test pin 1"
+                    "pin": null,
+                    "alias": "test pin 1",
+                    "startDate": null,
+                    "endDate": null,
+                    "dayStartTime": null,
+                    "dayEndTime": null,
+                    "weekDays": null
                 },
                 {
                     "id": 2,
-                    "alias": "test pin 2"
+                    "pin": null,
+                    "alias": "test pin 2",
+                    "startDate": null,
+                    "endDate": null,
+                    "dayStartTime": null,
+                    "dayEndTime": null,
+                    "weekDays": null
+                }
+            ]
+        },
+        "success": true,
+        "errorMessages": [],
+        "statusCode": 200
+    }
+
+.. _using-details:
+
+Getting the pin list with full details
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+If you need the pin values and access restrictions of all pins, pass ``?details=1``
+(see :doc:`Pin list details <../enums/pin-list-details>`). The pins are then returned with the same data
+as from the :doc:`Get single pin <../endpoints/lockpin/get-single>` endpoint, so you don't have to request each pin separately.
+
+Always check ``details`` in the response before reading the pin details:
+
+- ``1`` - every pin on the list contains full details.
+- ``0`` - the list is basic and ``pin``, ``startDate``, ``endDate``, ``dayStartTime``, ``dayEndTime`` and ``weekDays`` are ``null``.
+  This happens when the device firmware does not support the full pin list yet, even if ``details=1`` was requested.
+  In that case use the :doc:`Get single pin <../endpoints/lockpin/get-single>` endpoint to read the details of a selected pin.
+
+The ``details`` parameter can be combined with ``listVersion``.
+
+**Sample request for lock with id = 123**
+
+.. code-block:: sh
+
+    curl -X GET "|apiUrl|/api/|apiVersion|/my/lock/123/pin?details=1" -H "accept: application/json" -H "Authorization: Bearer <<access token>>"
+
+**Sample response**
+
+HTTP status code: ``200``
+
+.. code-block:: js
+
+    {
+        "result": {
+            "listVersion": 2,
+            "details": 1,
+            "pins": [
+                {
+                    "id": 1,
+                    "pin": "918273",
+                    "alias": "test pin 1",
+                    "startDate": null,
+                    "endDate": null,
+                    "dayStartTime": null,
+                    "dayEndTime": null,
+                    "weekDays": null
+                },
+                {
+                    "id": 2,
+                    "pin": "192837",
+                    "alias": "test pin 2",
+                    "startDate": "2021-10-01T00:00:00.000Z",
+                    "endDate": "2021-12-31T00:00:00.000Z",
+                    "dayStartTime": "2021-10-01T10:00:00.000Z",
+                    "dayEndTime": "2021-10-01T18:00:00.000Z",
+                    "weekDays": 1
                 }
             ]
         },
@@ -56,6 +132,7 @@ Every response includes a ``listVersion`` number. This version is incremented af
 
    - If the list has **not changed** since your last fetch, the API returns ``304 Not Modified`` — no data transfer needed.
    - If the list **has changed**, the API returns ``200 OK`` with the full updated list and a new ``listVersion`` to store.
+   - If the provided value is **greater** than the current list version on the device, the API returns ``416 Range Not Satisfiable``. Omit ``listVersion`` to get the current list and the current ``listVersion``.
 
 Always update your stored ``listVersion`` to the value returned in the latest ``200 OK`` response.
 
@@ -88,20 +165,47 @@ HTTP status code: ``200``
     {
         "result": {
             "listVersion": 3,
+            "details": 0,
             "pins": [
                 {
                     "id": 1,
-                    "alias": "test pin 1"
+                    "pin": null,
+                    "alias": "test pin 1",
+                    "startDate": null,
+                    "endDate": null,
+                    "dayStartTime": null,
+                    "dayEndTime": null,
+                    "weekDays": null
                 },
                 {
                     "id": 2,
-                    "alias": "test pin 2"
+                    "pin": null,
+                    "alias": "test pin 2",
+                    "startDate": null,
+                    "endDate": null,
+                    "dayStartTime": null,
+                    "dayEndTime": null,
+                    "weekDays": null
                 }
             ]
         },
         "success": true,
         "errorMessages": [],
         "statusCode": 200
+    }
+
+**Sample response when the provided version of the list is greater than the version on the device**
+
+HTTP status code: ``416``
+
+.. code-block:: js
+
+    {
+        "success": false,
+        "errorMessages": [
+            "List version is greater than the current list version on the device."
+        ],
+        "statusCode": 416
     }
 
 
