@@ -20,3 +20,6 @@ Lock PIN details
 +--------------------+------------+-------------------------------------------------------+
 | weekDays           | number     | week days when pin has access to the device           |
 +--------------------+------------+-------------------------------------------------------+
+
+.. note::
+    Only the time of day in ``dayStartTime`` and ``dayEndTime`` is relevant; the date part is always ``1970-01-01``.

@@ -1,6 +1,18 @@
 Release notes
 =============
 
+2027-01-04
+----------
+
+**New Features:**
+
+* :doc:`Lock PIN > Get all </endpoints/lockpin/get-all>` extended with optional ``details`` parameter – ``details=1`` returns full details of all pins in one request.
+* :doc:`Lock PIN > Get all </endpoints/lockpin/get-all>` returns ``416 Range Not Satisfiable`` when the provided ``listVersion`` is greater than the current list version on the device.
+
+**Bug Fixes:**
+
+* Fixed: :doc:`Lock PIN > Get all </endpoints/lockpin/get-all>` returned the whole list instead of ``400 Bad Request`` when ``listVersion`` or ``details`` had an invalid value.
+
 2026-01-07
 ----------
 
