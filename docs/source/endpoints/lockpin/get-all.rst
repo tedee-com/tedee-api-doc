@@ -147,10 +147,10 @@ HTTP status code: ``200``
                     "id": 2,
                     "pin": "192837",
                     "alias": "test pin 2",
-                    "startDate": "2021-10-01T00:00:00.000Z",
-                    "endDate": "2021-12-31T00:00:00.000Z",
-                    "dayStartTime": "2021-10-01T10:00:00.000Z",
-                    "dayEndTime": "2021-10-01T18:00:00.000Z",
+                    "startDate": "2021-10-01T00:00:00",
+                    "endDate": "2021-12-31T00:00:00",
+                    "dayStartTime": "1970-01-01T10:00:00",
+                    "dayEndTime": "1970-01-01T18:00:00",
                     "weekDays": 1
                 }
             ]

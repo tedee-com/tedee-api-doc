@@ -24,3 +24,4 @@ Lock PIN
 .. note::
     The detail fields are filled only when the list was returned with full details (``details`` equal to ``1`` in :doc:`Lock PIN list <lock-pin-list>`).
     In the full list they have the same values as in :doc:`Lock PIN details <lock-pin-details>`, so ``null`` there means no restriction.
+    Only the time of day in ``dayStartTime`` and ``dayEndTime`` is relevant; the date part is always ``1970-01-01``.
