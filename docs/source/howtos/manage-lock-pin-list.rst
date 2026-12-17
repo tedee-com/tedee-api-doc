@@ -72,7 +72,10 @@ Always check ``details`` in the response before reading the pin details:
   This happens when the device firmware does not support the full pin list yet, even if ``details=1`` was requested.
   In that case use the :doc:`Get single pin <../endpoints/lockpin/get-single>` endpoint to read the details of a selected pin.
 
-The ``details`` parameter can be combined with ``listVersion``.
+The ``details`` parameter can be combined with ``listVersion``. ``listVersion`` reflects only changes of the pin list,
+not the level of details: a ``304 Not Modified`` response does not mean that the pins you stored have full details.
+If your stored list was returned with ``details`` equal to ``0`` and you now need full details, send the request
+without ``listVersion``.
 
 **Sample request for lock with id = 123**
 
